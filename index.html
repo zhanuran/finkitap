@@ -82,6 +82,53 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 footer{margin-top:2.5rem;font-size:11px;color:var(--muted);text-align:center;font-family:var(--mono);border-top:1px solid var(--border);padding-top:1rem}
 </style>
 </head>
+<style>
+#lock-screen{position:fixed;inset:0;background:#F0EEE9;display:flex;align-items:center;justify-content:center;z-index:9999}
+.lock-box{background:#fff;border:1px solid #D4D1CA;border-radius:16px;padding:2.5rem 2rem;width:320px;text-align:center}
+.lock-logo{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#1A3F8A;margin-bottom:1.5rem;letter-spacing:-0.02em}
+.lock-logo span{display:block;font-size:11px;color:#6B6860;font-weight:400;margin-top:3px}
+.lock-icon{font-size:28px;margin-bottom:1rem}
+.lock-box h2{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;color:#18170F;margin-bottom:.4rem}
+.lock-box p{font-size:12px;color:#6B6860;margin-bottom:1.5rem}
+.lock-input{width:100%;padding:10px 14px;border:1px solid #D4D1CA;border-radius:8px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#18170F;background:#F0EEE9;outline:none;text-align:center;letter-spacing:0.05em;transition:border-color .2s}
+.lock-input:focus{border-color:#1A3F8A}
+.lock-btn{margin-top:12px;width:100%;padding:10px;background:#1A3F8A;color:#fff;border:none;border-radius:8px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.lock-btn:hover{opacity:.88}
+.lock-error{margin-top:10px;font-size:12px;color:#8C2323;min-height:18px;font-family:'IBM Plex Mono',monospace}
+</style>
+
+<div id="lock-screen">
+  <div class="lock-box">
+    <div class="lock-logo">JUZ40 Online<span>Финансовая модель</span></div>
+    <div class="lock-icon">🔒</div>
+    <h2>Доступ ограничен</h2>
+    <p>Введите пароль для входа</p>
+    <input class="lock-input" type="password" id="pwd-input" placeholder="••••••••••" autocomplete="off">
+    <button class="lock-btn" onclick="checkPwd()">Войти</button>
+    <div class="lock-error" id="pwd-error"></div>
+  </div>
+</div>
+
+<script>
+function checkPwd() {
+  const val = document.getElementById('pwd-input').value;
+  if (val === 'zhansayatop') {
+    document.getElementById('lock-screen').style.display = 'none';
+    document.body.style.overflow = '';
+  } else {
+    document.getElementById('pwd-error').textContent = 'Неверный пароль. Попробуйте ещё раз.';
+    document.getElementById('pwd-input').value = '';
+    document.getElementById('pwd-input').focus();
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.style.overflow = 'hidden';
+  document.getElementById('pwd-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPwd();
+  });
+});
+</script>
+
 <body>
 <div class="page">
 
